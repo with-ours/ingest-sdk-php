@@ -57,6 +57,7 @@ use OursPrivacy\Core\Contracts\BaseModel;
  *   gadCampaignid?: string|null,
  *   gadSource?: string|null,
  *   gbraid?: string|null,
+ *   gcRefID?: string|null,
  *   gclid?: string|null,
  *   graid?: string|null,
  *   grclid?: string|null,
@@ -66,6 +67,9 @@ use OursPrivacy\Core\Contracts\BaseModel;
  *   ip?: string|null,
  *   irclickid?: string|null,
  *   isBot?: IsBotShape|null,
+ *   katalysOfferID?: string|null,
+ *   katalysPublisherID?: string|null,
+ *   katalysTransactionID?: string|null,
  *   liFatID?: string|null,
  *   msclkid?: string|null,
  *   ndclid?: string|null,
@@ -82,6 +86,7 @@ use OursPrivacy\Core\Contracts\BaseModel;
  *   receivedAt?: string|null,
  *   referrer?: string|null,
  *   referringDomain?: string|null,
+ *   renshuUid?: string|null,
  *   sacid?: string|null,
  *   sccid?: string|null,
  *   screenHeight?: float|null,
@@ -362,6 +367,12 @@ final class DefaultProperties implements BaseModel
     public ?string $gbraid;
 
     /**
+     * The Growth Channel tracking ID, captured from the `gc_ref_id` URL parameter. Advertisers add `?gc_ref_id={TRACKING_ID}` to their Growth Channel landing URLs. Sent as `ref_id` on Growth Channel postbacks. Ex: gc_ref_abc123 Leading and trailing whitespace is removed before validation.
+     */
+    #[Optional('gc_ref_id', nullable: true)]
+    public ?string $gcRefID;
+
+    /**
      * The Google Click ID. Ex: gclid123 Leading and trailing whitespace is removed before validation.
      */
     #[Optional(nullable: true)]
@@ -416,6 +427,24 @@ final class DefaultProperties implements BaseModel
      */
     #[Optional('is_bot', union: IsBot::class, nullable: true)]
     public string|float|bool|array|null $isBot;
+
+    /**
+     * The Katalys offer ID. The Web SDK stores the `offer_id` landing-page parameter under this name only when the link also carries `publisher_id`. Ex: 1001 Leading and trailing whitespace is removed before validation.
+     */
+    #[Optional('katalys_offer_id', nullable: true)]
+    public ?string $katalysOfferID;
+
+    /**
+     * The Katalys publisher (affiliate) ID, captured from the `publisher_id` landing-page parameter on Katalys links. Sent to Katalys as `aff_id`. Ex: 2002 Leading and trailing whitespace is removed before validation.
+     */
+    #[Optional('katalys_publisher_id', nullable: true)]
+    public ?string $katalysPublisherID;
+
+    /**
+     * The Katalys click (transaction) ID. The Web SDK stores the `transaction_id` landing-page parameter under this name only when the link also carries `publisher_id`, so another network's `transaction_id` is not captured. Ex: ka_tx_abc123 Leading and trailing whitespace is removed before validation.
+     */
+    #[Optional('katalys_transaction_id', nullable: true)]
+    public ?string $katalysTransactionID;
 
     /**
      * The LinkedIn Click ID. Ex: li_fat_id123 Leading and trailing whitespace is removed before validation.
@@ -512,6 +541,12 @@ final class DefaultProperties implements BaseModel
      */
     #[Optional('referring_domain', nullable: true)]
     public ?string $referringDomain;
+
+    /**
+     * The Renshu click ID. The Web SDK stores the `uid` landing-page parameter under this name. Sent as `uid` on Renshu postbacks. Ex: rs_click_abc123 Leading and trailing whitespace is removed before validation.
+     */
+    #[Optional('renshu_uid', nullable: true)]
+    public ?string $renshuUid;
 
     /**
      * The StackAdapt Tracking ID. Ex: sacid123 Leading and trailing whitespace is removed before validation.
@@ -723,6 +758,7 @@ final class DefaultProperties implements BaseModel
         ?string $gadCampaignid = null,
         ?string $gadSource = null,
         ?string $gbraid = null,
+        ?string $gcRefID = null,
         ?string $gclid = null,
         ?string $graid = null,
         ?string $grclid = null,
@@ -732,6 +768,9 @@ final class DefaultProperties implements BaseModel
         ?string $ip = null,
         ?string $irclickid = null,
         string|float|bool|array|null $isBot = null,
+        ?string $katalysOfferID = null,
+        ?string $katalysPublisherID = null,
+        ?string $katalysTransactionID = null,
         ?string $liFatID = null,
         ?string $msclkid = null,
         ?string $ndclid = null,
@@ -748,6 +787,7 @@ final class DefaultProperties implements BaseModel
         ?string $receivedAt = null,
         ?string $referrer = null,
         ?string $referringDomain = null,
+        ?string $renshuUid = null,
         ?string $sacid = null,
         ?string $sccid = null,
         ?float $screenHeight = null,
@@ -818,6 +858,7 @@ final class DefaultProperties implements BaseModel
         null !== $gadCampaignid && $self['gadCampaignid'] = $gadCampaignid;
         null !== $gadSource && $self['gadSource'] = $gadSource;
         null !== $gbraid && $self['gbraid'] = $gbraid;
+        null !== $gcRefID && $self['gcRefID'] = $gcRefID;
         null !== $gclid && $self['gclid'] = $gclid;
         null !== $graid && $self['graid'] = $graid;
         null !== $grclid && $self['grclid'] = $grclid;
@@ -827,6 +868,9 @@ final class DefaultProperties implements BaseModel
         null !== $ip && $self['ip'] = $ip;
         null !== $irclickid && $self['irclickid'] = $irclickid;
         null !== $isBot && $self['isBot'] = $isBot;
+        null !== $katalysOfferID && $self['katalysOfferID'] = $katalysOfferID;
+        null !== $katalysPublisherID && $self['katalysPublisherID'] = $katalysPublisherID;
+        null !== $katalysTransactionID && $self['katalysTransactionID'] = $katalysTransactionID;
         null !== $liFatID && $self['liFatID'] = $liFatID;
         null !== $msclkid && $self['msclkid'] = $msclkid;
         null !== $ndclid && $self['ndclid'] = $ndclid;
@@ -843,6 +887,7 @@ final class DefaultProperties implements BaseModel
         null !== $receivedAt && $self['receivedAt'] = $receivedAt;
         null !== $referrer && $self['referrer'] = $referrer;
         null !== $referringDomain && $self['referringDomain'] = $referringDomain;
+        null !== $renshuUid && $self['renshuUid'] = $renshuUid;
         null !== $sacid && $self['sacid'] = $sacid;
         null !== $sccid && $self['sccid'] = $sccid;
         null !== $screenHeight && $self['screenHeight'] = $screenHeight;
@@ -1325,6 +1370,17 @@ final class DefaultProperties implements BaseModel
     }
 
     /**
+     * The Growth Channel tracking ID, captured from the `gc_ref_id` URL parameter. Advertisers add `?gc_ref_id={TRACKING_ID}` to their Growth Channel landing URLs. Sent as `ref_id` on Growth Channel postbacks. Ex: gc_ref_abc123 Leading and trailing whitespace is removed before validation.
+     */
+    public function withGcRefID(?string $gcRefID): self
+    {
+        $self = clone $this;
+        $self['gcRefID'] = $gcRefID;
+
+        return $self;
+    }
+
+    /**
      * The Google Click ID. Ex: gclid123 Leading and trailing whitespace is removed before validation.
      */
     public function withGclid(?string $gclid): self
@@ -1421,6 +1477,40 @@ final class DefaultProperties implements BaseModel
     {
         $self = clone $this;
         $self['isBot'] = $isBot;
+
+        return $self;
+    }
+
+    /**
+     * The Katalys offer ID. The Web SDK stores the `offer_id` landing-page parameter under this name only when the link also carries `publisher_id`. Ex: 1001 Leading and trailing whitespace is removed before validation.
+     */
+    public function withKatalysOfferID(?string $katalysOfferID): self
+    {
+        $self = clone $this;
+        $self['katalysOfferID'] = $katalysOfferID;
+
+        return $self;
+    }
+
+    /**
+     * The Katalys publisher (affiliate) ID, captured from the `publisher_id` landing-page parameter on Katalys links. Sent to Katalys as `aff_id`. Ex: 2002 Leading and trailing whitespace is removed before validation.
+     */
+    public function withKatalysPublisherID(?string $katalysPublisherID): self
+    {
+        $self = clone $this;
+        $self['katalysPublisherID'] = $katalysPublisherID;
+
+        return $self;
+    }
+
+    /**
+     * The Katalys click (transaction) ID. The Web SDK stores the `transaction_id` landing-page parameter under this name only when the link also carries `publisher_id`, so another network's `transaction_id` is not captured. Ex: ka_tx_abc123 Leading and trailing whitespace is removed before validation.
+     */
+    public function withKatalysTransactionID(
+        ?string $katalysTransactionID
+    ): self {
+        $self = clone $this;
+        $self['katalysTransactionID'] = $katalysTransactionID;
 
         return $self;
     }
@@ -1597,6 +1687,17 @@ final class DefaultProperties implements BaseModel
     {
         $self = clone $this;
         $self['referringDomain'] = $referringDomain;
+
+        return $self;
+    }
+
+    /**
+     * The Renshu click ID. The Web SDK stores the `uid` landing-page parameter under this name. Sent as `uid` on Renshu postbacks. Ex: rs_click_abc123 Leading and trailing whitespace is removed before validation.
+     */
+    public function withRenshuUid(?string $renshuUid): self
+    {
+        $self = clone $this;
+        $self['renshuUid'] = $renshuUid;
 
         return $self;
     }

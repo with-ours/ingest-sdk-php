@@ -59,6 +59,7 @@ use OursPrivacy\Track\TrackEventParams\UserProperties\Zip;
  *   firstName?: string|null,
  *   gadSource?: string|null,
  *   gbraid?: string|null,
+ *   gcRefID?: string|null,
  *   gclid?: string|null,
  *   gender?: string|null,
  *   graid?: string|null,
@@ -68,6 +69,9 @@ use OursPrivacy\Track\TrackEventParams\UserProperties\Zip;
  *   irclickid?: string|null,
  *   isBot?: IsBotShape|null,
  *   jobTitle?: string|null,
+ *   katalysOfferID?: string|null,
+ *   katalysPublisherID?: string|null,
+ *   katalysTransactionID?: string|null,
  *   lastName?: string|null,
  *   liFatID?: string|null,
  *   msclkid?: string|null,
@@ -79,6 +83,7 @@ use OursPrivacy\Track\TrackEventParams\UserProperties\Zip;
  *   rdtCid?: string|null,
  *   referrer?: string|null,
  *   referringDomain?: string|null,
+ *   renshuUid?: string|null,
  *   sacid?: string|null,
  *   sccid?: string|null,
  *   sid?: string|null,
@@ -249,6 +254,12 @@ final class UserProperties implements BaseModel
     #[Optional(nullable: true)]
     public ?string $gbraid;
 
+    /**
+     * Leading and trailing whitespace is removed before validation.
+     */
+    #[Optional('gc_ref_id', nullable: true)]
+    public ?string $gcRefID;
+
     #[Optional(nullable: true)]
     public ?string $gclid;
 
@@ -297,6 +308,24 @@ final class UserProperties implements BaseModel
     public ?string $jobTitle;
 
     /**
+     * Leading and trailing whitespace is removed before validation.
+     */
+    #[Optional('katalys_offer_id', nullable: true)]
+    public ?string $katalysOfferID;
+
+    /**
+     * Leading and trailing whitespace is removed before validation.
+     */
+    #[Optional('katalys_publisher_id', nullable: true)]
+    public ?string $katalysPublisherID;
+
+    /**
+     * Leading and trailing whitespace is removed before validation.
+     */
+    #[Optional('katalys_transaction_id', nullable: true)]
+    public ?string $katalysTransactionID;
+
+    /**
      * Non-string input is converted to text before validation; clients should send a string. Leading and trailing whitespace is removed before validation.
      */
     #[Optional('last_name', nullable: true)]
@@ -339,6 +368,12 @@ final class UserProperties implements BaseModel
 
     #[Optional('referring_domain', nullable: true)]
     public ?string $referringDomain;
+
+    /**
+     * Leading and trailing whitespace is removed before validation.
+     */
+    #[Optional('renshu_uid', nullable: true)]
+    public ?string $renshuUid;
 
     /**
      * Leading and trailing whitespace is removed before validation.
@@ -488,6 +523,7 @@ final class UserProperties implements BaseModel
         ?string $firstName = null,
         ?string $gadSource = null,
         ?string $gbraid = null,
+        ?string $gcRefID = null,
         ?string $gclid = null,
         ?string $gender = null,
         ?string $graid = null,
@@ -497,6 +533,9 @@ final class UserProperties implements BaseModel
         ?string $irclickid = null,
         string|float|bool|array|null $isBot = null,
         ?string $jobTitle = null,
+        ?string $katalysOfferID = null,
+        ?string $katalysPublisherID = null,
+        ?string $katalysTransactionID = null,
         ?string $lastName = null,
         ?string $liFatID = null,
         ?string $msclkid = null,
@@ -508,6 +547,7 @@ final class UserProperties implements BaseModel
         ?string $rdtCid = null,
         ?string $referrer = null,
         ?string $referringDomain = null,
+        ?string $renshuUid = null,
         ?string $sacid = null,
         ?string $sccid = null,
         ?string $sid = null,
@@ -561,6 +601,7 @@ final class UserProperties implements BaseModel
         null !== $firstName && $self['firstName'] = $firstName;
         null !== $gadSource && $self['gadSource'] = $gadSource;
         null !== $gbraid && $self['gbraid'] = $gbraid;
+        null !== $gcRefID && $self['gcRefID'] = $gcRefID;
         null !== $gclid && $self['gclid'] = $gclid;
         null !== $gender && $self['gender'] = $gender;
         null !== $graid && $self['graid'] = $graid;
@@ -570,6 +611,9 @@ final class UserProperties implements BaseModel
         null !== $irclickid && $self['irclickid'] = $irclickid;
         null !== $isBot && $self['isBot'] = $isBot;
         null !== $jobTitle && $self['jobTitle'] = $jobTitle;
+        null !== $katalysOfferID && $self['katalysOfferID'] = $katalysOfferID;
+        null !== $katalysPublisherID && $self['katalysPublisherID'] = $katalysPublisherID;
+        null !== $katalysTransactionID && $self['katalysTransactionID'] = $katalysTransactionID;
         null !== $lastName && $self['lastName'] = $lastName;
         null !== $liFatID && $self['liFatID'] = $liFatID;
         null !== $msclkid && $self['msclkid'] = $msclkid;
@@ -581,6 +625,7 @@ final class UserProperties implements BaseModel
         null !== $rdtCid && $self['rdtCid'] = $rdtCid;
         null !== $referrer && $self['referrer'] = $referrer;
         null !== $referringDomain && $self['referringDomain'] = $referringDomain;
+        null !== $renshuUid && $self['renshuUid'] = $renshuUid;
         null !== $sacid && $self['sacid'] = $sacid;
         null !== $sccid && $self['sccid'] = $sccid;
         null !== $sid && $self['sid'] = $sid;
@@ -894,6 +939,17 @@ final class UserProperties implements BaseModel
         return $self;
     }
 
+    /**
+     * Leading and trailing whitespace is removed before validation.
+     */
+    public function withGcRefID(?string $gcRefID): self
+    {
+        $self = clone $this;
+        $self['gcRefID'] = $gcRefID;
+
+        return $self;
+    }
+
     public function withGclid(?string $gclid): self
     {
         $self = clone $this;
@@ -982,6 +1038,40 @@ final class UserProperties implements BaseModel
     {
         $self = clone $this;
         $self['jobTitle'] = $jobTitle;
+
+        return $self;
+    }
+
+    /**
+     * Leading and trailing whitespace is removed before validation.
+     */
+    public function withKatalysOfferID(?string $katalysOfferID): self
+    {
+        $self = clone $this;
+        $self['katalysOfferID'] = $katalysOfferID;
+
+        return $self;
+    }
+
+    /**
+     * Leading and trailing whitespace is removed before validation.
+     */
+    public function withKatalysPublisherID(?string $katalysPublisherID): self
+    {
+        $self = clone $this;
+        $self['katalysPublisherID'] = $katalysPublisherID;
+
+        return $self;
+    }
+
+    /**
+     * Leading and trailing whitespace is removed before validation.
+     */
+    public function withKatalysTransactionID(
+        ?string $katalysTransactionID
+    ): self {
+        $self = clone $this;
+        $self['katalysTransactionID'] = $katalysTransactionID;
 
         return $self;
     }
@@ -1082,6 +1172,17 @@ final class UserProperties implements BaseModel
     {
         $self = clone $this;
         $self['referringDomain'] = $referringDomain;
+
+        return $self;
+    }
+
+    /**
+     * Leading and trailing whitespace is removed before validation.
+     */
+    public function withRenshuUid(?string $renshuUid): self
+    {
+        $self = clone $this;
+        $self['renshuUid'] = $renshuUid;
 
         return $self;
     }

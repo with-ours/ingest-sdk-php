@@ -22,10 +22,14 @@ class APIStatusException extends APIException
         $this->response = $response;
         $this->status = $response->getStatusCode();
 
-        $summary = Util::prettyEncodeJson(['status' => $this->status, 'body' => Util::redactSensitive(Util::decodeJson($response->getBody()))]);
+        // A gateway can answer with HTML, plain text or nothing: keep the status and the text.
+        $this->rawBody = (string) $response->getBody();
+        $this->body = Util::decodeJsonOrNull($this->rawBody);
+
+        $summary = Util::prettyEncodeJson(['status' => $this->status, 'body' => Util::redactSensitive($this->body)]);
 
         if ('' != $message) {
-            $summary .= $message.PHP_EOL.$summary;
+            $summary = $message.PHP_EOL.$summary;
         }
 
         parent::__construct(request: $request, message: $summary, previous: $previous);

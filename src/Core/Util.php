@@ -435,6 +435,20 @@ final class Util
         return json_decode($json, associative: true, flags: JSON_THROW_ON_ERROR);
     }
 
+    public static function decodeJsonOrNull(string $json): mixed
+    {
+        // Error bodies from gateways are often HTML, plain text or empty.
+        if ('' === trim($json)) {
+            return null;
+        }
+
+        try {
+            return self::decodeJson($json);
+        } catch (\JsonException) {
+            return null;
+        }
+    }
+
     public static function decodeContent(ResponseInterface $rsp): mixed
     {
         if (204 == $rsp->getStatusCode()) {

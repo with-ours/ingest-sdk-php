@@ -12,6 +12,8 @@ class APIException extends OursPrivacyException
 
     public mixed $body = null;
 
+    public ?string $rawBody = null;
+
     public ?ResponseInterface $response = null;
 
     public function __construct(

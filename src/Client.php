@@ -48,7 +48,7 @@ class Client extends BaseClient
         ?string $baseUrl = null,
         RequestOptions|array|null $requestOptions = null
     ) {
-        $baseUrl ??= Util::getenv('OURS_PRIVACY_BASE_URL') ?: null;
+        $baseUrl ??= trim(Util::getenv('OURS_PRIVACY_BASE_URL') ?? '') ?: null;
         $this->baseUrlOverridden = !is_null($baseUrl);
         $baseUrl ??= 'https://api.oursprivacy.com/api/v1';
 

@@ -152,6 +152,17 @@ abstract class BaseClient
             ...$idempotencyHeaders,
         ];
 
+        // Client-wide extra fields also reach GET requests, which carry no body.
+        $extraBody = $options->extraBodyParams ?? null;
+        if (!is_null($extraBody) && 'GET' !== strtoupper($method)) {
+            $fields = $body ?? [];
+            $named = static fn (mixed $value): bool => $value instanceof \stdClass || [] === $value || (is_array($value) && !array_is_list($value));
+            if (!$named($fields) || !$named($extraBody)) {
+                throw new \InvalidArgumentException('extraBodyParams can only be added to a body of named fields');
+            }
+            $body = (object) array_replace((array) $fields, (array) Conversion::dump('mixed', value: $extraBody));
+        }
+
         $req = ['method' => strtoupper($method), 'path' => $uri, 'query' => $mergedQuery, 'headers' => $mergedHeaders, 'body' => $body];
 
         return [$req, $options];

@@ -122,6 +122,23 @@ class UtilTest extends TestCase
     }
 
     #[Test]
+    public function testJoinUriIgnoresATrailingSlashOnTheBase(): void
+    {
+        $factory = Psr17FactoryDiscovery::findUriFactory();
+        $cases = [
+            ['http://localhost/', 'track', 'http://localhost/track'],
+            ['http://localhost/api/v1', 'track', 'http://localhost/api/v1/track'],
+            ['http://localhost/api/v1/', 'track', 'http://localhost/api/v1/track'],
+            ['http://localhost/api/v1/', '/track', 'http://localhost/track'],
+            ['http://localhost/api/v1/', 'https://example.com/api/v1/track', 'https://example.com/api/v1/track'],
+        ];
+
+        foreach ($cases as [$base, $path, $expected]) {
+            $this->assertSame($expected, (string) Util::joinUri($factory->createUri($base), path: $path));
+        }
+    }
+
+    #[Test]
     public function testParsePathEncodesParamsAsOneSegment(): void
     {
         $cases = [

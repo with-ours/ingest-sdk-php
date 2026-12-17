@@ -228,7 +228,7 @@ $response = $client->track->event(
 
 #### Undocumented request params
 
-If you want to explicitly send an extra param, you can do so with the `extra_query`, `extra_body`, and `extra_headers` under the `request_options:` parameter when making a request, as seen in the examples above.
+If you want to explicitly send an extra param, you can do so with the `extraQueryParams`, `extraBodyParams`, and `extraHeaders` options under the `requestOptions:` parameter when making a request, as seen in the examples above.
 
 #### Undocumented endpoints
 
